@@ -1,0 +1,15 @@
+# Opcional: solo si NO quieres usar tu contenedor existente "bd2t2".
+# Usa un nombre/puerto distinto para no chocar con él:  docker compose up -d
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: bd2t2_compose
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+    ports:
+      - "3309:3306"          # luego exporta DB_PORT=3309
+    volumes:
+      - bd2_datos:/var/lib/mysql
+volumes:
+  bd2_datos:

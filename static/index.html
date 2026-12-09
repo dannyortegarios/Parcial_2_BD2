@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expedientes legales</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<main id="vista-login" class="login-fondo">
+  <section class="login-caja">
+    <div class="login-logo">EXPEDIENTES LEGALES</div>
+    <hr>
+    <h1>INGRESAR A CUENTA</h1>
+    <form id="form-login" autocomplete="on">
+      <input id="login-usuario" type="text" placeholder="USUARIO" autocomplete="username" required maxlength="50">
+      <input id="login-password" type="password" placeholder="CONTRASEÑA" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert"></p>
+      <button type="submit" class="btn-oscuro">INGRESAR A CUENTA</button>
+    </form>
+    <a href="#" id="link-olvido" class="link-olvido">OLVIDASTE TU CONTRASEÑA</a>
+  </section>
+</main>
+
+<!-- ============ AGENDA ============ -->
+<div id="vista-app" hidden>
+  <header class="barra">
+    <span id="nombre-usuario"></span>
+    <button id="btn-salir" class="btn-salir" type="button">&#10162; Salir</button>
+  </header>
+
+  <main class="contenido">
+    <section class="izquierda">
+      <h1>Agenda del día</h1>
+      <h2 id="fecha-texto"></h2>
+      <table class="tabla">
+        <thead><tr><th>ASEGURADORA</th><th>CLIENTE</th><th>JUZGADO</th></tr></thead>
+        <tbody id="tabla-agenda"></tbody>
+      </table>
+      <p id="agenda-vacia" class="vacia" hidden>No hay audiencias para este día.</p>
+
+      <div class="tarjetas">
+        <div class="tarjeta t-pendientes"><span class="t-titulo">Pendientes</span><span class="t-num" id="n-pendientes">0</span></div>
+        <div class="tarjeta t-curso"><span class="t-titulo">En curso</span><span class="t-num" id="n-curso">0</span></div>
+        <div class="tarjeta t-cerrados"><span class="t-titulo">Cerrados</span><span class="t-num" id="n-cerrados">0</span></div>
+      </div>
+    </section>
+
+    <aside class="calendario" aria-label="Calendario">
+      <div class="cal-cab">
+        <button id="mes-ant" type="button" aria-label="Mes anterior">&#10094;</button>
+        <strong id="cal-titulo"></strong>
+        <button id="mes-sig" type="button" aria-label="Mes siguiente">&#10095;</button>
+      </div>
+      <div class="cal-grid" id="cal-dias-semana"></div>
+      <div class="cal-grid" id="cal-dias"></div>
+    </aside>
+  </main>
+
+  <button id="btn-nuevo" class="fab" type="button" aria-label="Añadir nuevo registro">+</button>
+</div>
+
+<!-- ============ MODAL: NUEVO REGISTRO ============ -->
+<dialog id="dlg-nuevo">
+  <form id="form-nuevo" method="dialog">
+    <h3>Nuevo expediente</h3>
+    <label>N.º de expediente<input name="numero" required maxlength="30"></label>
+    <label>Aseguradora<select name="aseguradora_id" id="sel-aseg" required></select></label>
+    <label>Tipo de caso<select name="tipo_caso_id" id="sel-tipo" required></select></label>
+    <label>Juzgado<select name="juzgado_id" id="sel-juz" required></select></label>
+    <label id="lbl-lic" hidden>Licenciado<select name="licenciado_id" id="sel-lic"></select></label>
+    <label>Cliente<input name="cliente_nombre" required maxlength="150"></label>
+    <label>Cédula (opcional)<input name="cliente_cedula" maxlength="20"></label>
+    <div class="fila">
+      <label>Fecha de audiencia<input type="date" name="fecha" required></label>
+      <label>Hora<input type="time" name="hora" required value="08:00"></label>
+    </div>
+    <label>Estado
+      <select name="estado">
+        <option value="PENDIENTE">Pendiente</option>
+        <option value="EN_CURSO">En curso</option>
+        <option value="CERRADO">Cerrado</option>
+      </select>
+    </label>
+    <label>Descripción (opcional)<textarea name="descripcion" rows="2" maxlength="2000"></textarea></label>
+    <p id="nuevo-error" class="error" role="alert"></p>
+    <div class="acciones">
+      <button type="button" id="nuevo-cancelar" class="btn-claro">Cancelar</button>
+      <button type="submit" class="btn-oscuro">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ MODAL: RECUPERAR CONTRASEÑA ============ -->
+<dialog id="dlg-olvido">
+  <form id="form-olvido" method="dialog">
+    <h3>Recuperar contraseña</h3>
+    <div id="olvido-paso1">
+      <label>Usuario o correo<input name="identificador" maxlength="120" required></label>
+    </div>
+    <div id="olvido-paso2" hidden>
+      <label>Token de recuperación<input name="token" maxlength="200"></label>
+      <label>Nueva contraseña (mín. 8)<input type="password" name="nueva_password" minlength="8" autocomplete="new-password"></label>
+    </div>
+    <p id="olvido-msg" class="info" role="status"></p>
+    <div class="acciones">
+      <button type="button" id="olvido-cancelar" class="btn-claro">Cerrar</button>
+      <button type="submit" class="btn-oscuro" id="olvido-enviar">Solicitar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

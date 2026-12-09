@@ -1,0 +1,88 @@
+:root {
+  --oro: #9e7a24;
+  --oro-claro: #e8b445;
+  --gris: #666666;
+  --oscuro: #3c3c3e;
+  --fondo: #e8e8e8;
+  --texto: #444;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--texto); background: #fff; }
+
+/* ---------- login ---------- */
+.login-fondo { min-height: 100vh; background: var(--fondo); display: flex; align-items: center; justify-content: center; }
+.login-caja { width: 380px; background: #fafafa; border: 2px solid var(--oro); border-radius: 14px; padding: 28px 32px 22px; text-align: center; }
+.login-logo { background: #fff; height: 54px; line-height: 54px; letter-spacing: 3px; font-weight: 600; color: var(--oro); font-size: 14px; }
+.login-caja hr { border: 0; border-top: 1px solid #666; margin: 10px 0 22px; }
+.login-caja h1 { color: var(--oro); font-weight: 500; font-size: 24px; margin: 0 0 20px; }
+.login-caja input { width: 100%; height: 44px; margin-bottom: 16px; padding: 0 12px; font-size: 16px; border: 1px solid var(--oro); border-radius: 5px; background: #faf8f9; }
+.btn-oscuro { width: 100%; height: 44px; background: var(--oscuro); color: #fff; border: 1px solid var(--oro); border-radius: 5px; font-size: 20px; cursor: pointer; }
+.btn-oscuro:hover { background: #2b2b2d; }
+.link-olvido { display: inline-block; margin-top: 14px; font-size: 11px; color: #333; text-decoration: none; }
+.link-olvido:hover { text-decoration: underline; }
+.error { color: #b3261e; font-size: 13px; min-height: 18px; margin: 0 0 8px; }
+.info { color: #2b6b3a; font-size: 13px; min-height: 18px; }
+
+/* ---------- barra superior ---------- */
+.barra { height: 72px; border-bottom: 1px solid #ccc; display: flex; align-items: center; justify-content: flex-end; gap: 48px; padding: 0 24px; font-size: 20px; }
+.btn-salir { background: none; border: 0; font-size: 20px; color: var(--texto); cursor: pointer; }
+.btn-salir:hover { color: var(--oro); }
+
+/* ---------- contenido ---------- */
+.contenido { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px 56px; justify-content: space-between; }
+.izquierda { flex: 1 1 640px; max-width: 880px; }
+.izquierda h1 { font-size: 52px; font-weight: 400; margin: 0; color: #555; }
+.izquierda h2 { font-size: 32px; font-weight: 400; margin: 8px 0 48px; color: #666; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 17px; }
+.tabla th { text-align: left; font-weight: 400; padding: 6px 12px; border-bottom: 1px solid #888; color: #555; }
+.tabla td { padding: 14px 12px 12px; border-bottom: 1px solid #aaa; }
+.vacia { color: #888; padding: 16px 12px; }
+
+.tarjetas { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 64px; }
+.tarjeta { width: 352px; max-width: 100%; height: 126px; color: #fff; border-radius: 3px; padding: 10px 18px; display: flex; flex-direction: column; align-items: flex-end; box-shadow: 0 1px 3px rgba(0,0,0,.3); position: relative; }
+.tarjeta::before { content: ""; position: absolute; left: 30px; top: 22px; width: 56px; height: 72px; border: 5px solid rgba(255,255,255,.9); border-radius: 6px; }
+.t-titulo { font-size: 30px; }
+.t-num { font-size: 70px; line-height: 70px; }
+.t-pendientes { background: var(--oro); }
+.t-curso { background: var(--oro-claro); }
+.t-cerrados { background: var(--gris); }
+
+/* ---------- calendario ---------- */
+.calendario { width: 650px; max-width: 100%; border: 2px solid #ddd; border-radius: 8px; padding: 18px 20px 24px; align-self: flex-start; }
+.cal-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 32px; }
+.cal-cab button { background: none; border: 0; font-size: 28px; cursor: pointer; color: #222; padding: 4px 14px; }
+.cal-cab button:hover { color: var(--oro); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+#cal-dias-semana span { font-weight: 800; font-size: 30px; padding: 6px 0 14px; color: #111; }
+.cal-dia { position: relative; font-size: 34px; height: 82px; border: 0; background: none; cursor: pointer; border-radius: 6px; color: #111; }
+.cal-dia.fuera { color: #aaa; }
+.cal-dia.finde { color: #2a3fb0; }
+.cal-dia:hover { background: #f1e8d2; }
+.cal-dia.sel { background: var(--oro); color: #fff; font-weight: 600; }
+.cal-dia.tiene::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--oro-claro); }
+.cal-dia.sel.tiene::after { background: #fff; }
+
+/* ---------- botón flotante ---------- */
+.fab { position: fixed; right: 36px; bottom: 30px; width: 124px; height: 124px; border-radius: 50%; border: 0; background: var(--oro); color: #fff; font-size: 84px; font-weight: 200; line-height: 1; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.fab:hover { background: #876719; }
+
+/* ---------- diálogos ---------- */
+dialog { border: 2px solid var(--oro); border-radius: 12px; padding: 24px 28px; width: 460px; max-width: 94vw; }
+dialog::backdrop { background: rgba(0,0,0,.4); }
+dialog h3 { margin: 0 0 14px; color: var(--oro); font-weight: 500; font-size: 22px; }
+dialog label { display: block; font-size: 13px; margin-bottom: 10px; color: #555; }
+dialog input, dialog select, dialog textarea { display: block; width: 100%; margin-top: 3px; padding: 8px 10px; font: inherit; font-size: 15px; border: 1px solid var(--oro); border-radius: 5px; background: #faf8f9; }
+.fila { display: flex; gap: 12px; }
+.fila label { flex: 1; }
+.acciones { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.acciones button { width: auto; padding: 0 22px; font-size: 16px; }
+.btn-claro { height: 44px; background: #fff; border: 1px solid #999; border-radius: 5px; cursor: pointer; }
+
+@media (max-width: 1100px) {
+  .contenido { padding: 24px; }
+  .cal-dia { height: 56px; font-size: 24px; }
+  #cal-dias-semana span { font-size: 22px; }
+  .izquierda h1 { font-size: 38px; }
+  .fab { width: 88px; height: 88px; font-size: 60px; }
+}
