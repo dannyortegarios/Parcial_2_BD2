@@ -5,7 +5,7 @@
 **Fecha:** Miércoles 9 de diciembre de 2026  
 **Tecnologías:** MariaDB · Python · PyMySQL · Flask (API REST)  
 **Módulos:** Login · Expedientes · Aseguradoras · Tipos de caso · Licenciados (abogados)  
-**Repositorio:** [PENDIENTE: enlace]
+**Repositorio:** https://github.com/dannyortegarios/Parcial_2_BD2
 
 ---
 
